@@ -1,6 +1,6 @@
 # StudyDrop
 
-StudyDrop is a distraction-free personal notes saver inspired by the speed of sending yourself a message, but designed only for productivity. It uses Next.js, React, Tailwind CSS, and Supabase for auth, database, and image storage. This repo now also includes a standalone Express backend folder for Render deployment.
+StudyDrop is a distraction-free personal notes saver inspired by the speed of sending yourself a message, but designed only for productivity. It uses a `client/` Next.js app, a `server/` Express backend, and `supabase/` SQL assets.
 
 ## What is included
 
@@ -26,33 +26,14 @@ StudyDrop is a distraction-free personal notes saver inspired by the speed of se
 
 ```text
 studydrop/
-├── app/
-│   ├── (app)/
-│   │   ├── dashboard/
-│   │   ├── folders/[folderId]/
-│   │   ├── search/
-│   │   └── settings/
-│   ├── auth/
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
-├── components/
-│   ├── auth/
-│   ├── dashboard/
-│   ├── folders/
-│   ├── layout/
-│   ├── notes/
-│   ├── providers/
-│   ├── search/
-│   ├── settings/
-│   └── ui/
-├── lib/
-│   ├── supabase/
-│   ├── constants.ts
-│   ├── note-utils.ts
-│   ├── types.ts
-│   └── utils.ts
-├── backend/
+├── client/
+│   ├── app/
+│   ├── components/
+│   ├── lib/
+│   ├── .env.example
+│   ├── package.json
+│   └── ...
+├── server/
 │   ├── src/server.js
 │   ├── .env.example
 │   ├── package.json
@@ -61,8 +42,7 @@ studydrop/
 ├── supabase/
 │   ├── schema.sql
 │   └── seed.sql
-├── .env.example
-├── package.json
+├── .gitignore
 └── README.md
 ```
 
@@ -80,7 +60,7 @@ studydrop/
 
 ## 2. Configure environment variables
 
-Create `.env.local`:
+Create `client/.env.local`:
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
@@ -90,6 +70,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ## 3. Install and run locally
 
 ```bash
+cd client
 npm install
 npm run dev
 ```
@@ -110,7 +91,7 @@ select public.seed_studydrop_demo('YOUR_USER_UUID_HERE');
 
 ### Frontend on Vercel
 
-- Root directory: repo root
+- Root directory: `client`
 - Framework: Next.js
 - Build command: `npm run build`
 - Start command: `npm run start`
@@ -120,7 +101,7 @@ select public.seed_studydrop_demo('YOUR_USER_UUID_HERE');
 
 ### Backend on Render
 
-- Root directory: `backend`
+- Root directory: `server`
 - Build command: `npm install`
 - Start command: `npm start`
 - Environment variables:
@@ -130,7 +111,7 @@ select public.seed_studydrop_demo('YOUR_USER_UUID_HERE');
   - `SUPABASE_URL`
   - `SUPABASE_SERVICE_ROLE_KEY`
 
-The frontend still works directly with Supabase today. The new `backend/` service gives you a proper Render backend root and a clean place to add protected server-side APIs next.
+The frontend still works directly with Supabase today. The new `server/` service gives you a proper Render backend root and a clean place to add protected server-side APIs next.
 
 ## Notes on behavior
 

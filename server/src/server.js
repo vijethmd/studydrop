@@ -22,9 +22,9 @@ app.use(morgan("dev"));
 
 app.get("/", (_req, res) => {
   res.json({
-    name: "StudyDrop Backend",
+    name: "StudyDrop Server",
     status: "ok",
-    message: "Render backend is running.",
+    message: "Render server is running.",
     docs: {
       health: "/api/health",
       config: "/api/config"
@@ -36,7 +36,7 @@ app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
     timestamp: new Date().toISOString(),
-    service: "studydrop-backend"
+    service: "studydrop-server"
   });
 });
 
@@ -65,5 +65,5 @@ app.use((error, _req, res, _next) => {
 });
 
 app.listen(port, () => {
-  console.log(`StudyDrop backend listening on port ${port}`);
+  console.log(`StudyDrop server listening on port ${port}`);
 });

@@ -1,15 +1,15 @@
-# StudyDrop Backend
+# StudyDrop Server
 
 This is the standalone Express backend for Render deployment.
 
 ## Root directory for Render
 
-`backend`
+`server`
 
 ## Local run
 
 ```bash
-cd backend
+cd server
 npm install
 npm run dev
 ```
@@ -36,6 +36,6 @@ SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 
 ## Render settings
 
-- Root Directory: `backend`
+- Root Directory: `server`
 - Build Command: `npm install`
 - Start Command: `npm start`
