@@ -1,6 +1,6 @@
 # StudyDrop
 
-StudyDrop is a distraction-free personal notes saver inspired by the speed of sending yourself a message, but designed only for productivity. It uses Next.js, React, Tailwind CSS, and Supabase for auth, database, and image storage.
+StudyDrop is a distraction-free personal notes saver inspired by the speed of sending yourself a message, but designed only for productivity. It uses Next.js, React, Tailwind CSS, and Supabase for auth, database, and image storage. This repo now also includes a standalone Express backend folder for Render deployment.
 
 ## What is included
 
@@ -52,6 +52,12 @@ studydrop/
 │   ├── note-utils.ts
 │   ├── types.ts
 │   └── utils.ts
+├── backend/
+│   ├── src/server.js
+│   ├── .env.example
+│   ├── package.json
+│   └── README.md
+├── render.yaml
 ├── supabase/
 │   ├── schema.sql
 │   └── seed.sql
@@ -102,12 +108,29 @@ select public.seed_studydrop_demo('YOUR_USER_UUID_HERE');
 
 ## 5. Deployment
 
-You can deploy this directly to Vercel, Netlify, or your own Node hosting.
+### Frontend on Vercel
 
+- Root directory: repo root
+- Framework: Next.js
 - Build command: `npm run build`
 - Start command: `npm run start`
-- Add the same environment variables in your hosting provider
-- Add the deployed `/dashboard` URL to Supabase auth redirect URLs
+- Environment variables:
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+### Backend on Render
+
+- Root directory: `backend`
+- Build command: `npm install`
+- Start command: `npm start`
+- Environment variables:
+  - `PORT`
+  - `NODE_ENV`
+  - `FRONTEND_URL`
+  - `SUPABASE_URL`
+  - `SUPABASE_SERVICE_ROLE_KEY`
+
+The frontend still works directly with Supabase today. The new `backend/` service gives you a proper Render backend root and a clean place to add protected server-side APIs next.
 
 ## Notes on behavior
 
